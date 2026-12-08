@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente para Adultos Mayores</title>
+<meta name="claude:search" content="Prototipo web de un asistente conversacional en español para personas mayores: se escribe o dicta una pregunta y responde con texto y voz, detecta emergencias y simula avisos a un familiar. Usa una base de conocimiento con TF-IDF y similitud del coseno, muestra el tema detectado y permite marcar si la respuesta fue correcta. Parece una app de chat con botones grandes, recordatorios de medicamentos y una tabla de evaluación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and caring: calm, very legible, big targets for older hands
+   IDEA a weekly pill organizer: deep blue case, sunny lids, one red emergency compartment
+   PICTURE the conversation itself, large bubbles, at the top of the first screen
+   COLOUR ground white / night navy, case blue #1f3c88, lid yellow #ffc83d, alert red #d62828
+   TYPE Atkinson Hyperlegible (made for low vision) for everything
+   LAYOUT laptop: chat left, reminders + alerts right; phone: title, chat, controls, then panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#121a2e,#eef1fa);--soft:light-dark(#5a6478,#a9b2c8);--case:#1f3c88;--case2:light-dark(#e8edf9,#17234a);--lid:#ffc83d;--red:#d62828;--redbg:light-dark(#fde8e8,#3a1418);--ok:light-dark(#1d7a46,#5fd393);--line:light-dark(#d5dbe8,#2a3763)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:48px;border-radius:14px;border:2px solid transparent;padding:8px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lid);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--case);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(28px,4.4vw,44px)}
+header p{margin:6px 0 0;color:#dfe6fb;max-width:60ch}
+.who{display:flex;align-items:center;gap:12px;background:#ffffff1a;border-radius:16px;padding:10px 14px}
+.who b{display:block}
+.who span{color:#dfe6fb;font-size:15px}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--lid);color:var(--case);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Asistente para el apoyo de personas mayores</h1>
+      <p>Prototipo para pruebas. Escribe o dicta lo que dirías al asistente; contesta con texto y en voz alta.</p>
+    </div>
+    <div class="who"><div class="dot">C</div><div><b>Doña Carmen</b><span>Familiar: Luz (hija) · datos de ejemplo</span></div></div>
+  </div>
+</header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.chat{border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.log{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:340px;max-height:min(62svh,620px);overflow-y:auto;background:var(--case2)}
+.msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:19px;line-height:1.4}
+.me{align-self:flex-end;background:var(--case);color:#fff;border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bot.urg{background:var(--redbg);border-color:var(--red)}
+.alert{display:block;font-weight:700;color:var(--red);margin-bottom:6px}
+.meta{margin-top:10px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.meta details{width:100%}
+.meta summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+.meta table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.meta td,.meta th{text-align:left;padding:4px 6px;border-top:1px solid var(--line)}
+.meta td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb button{min-height:36px;padding:2px 12px;font-size:14px;background:transparent;border-color:var(--line);color:var(--ink)}
+.fb button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 0;scrollbar-width:thin}
+.chips button{flex:none;min-height:42px;background:var(--case2);color:var(--ink);border-color:var(--line);font-weight:400;font-size:16px;border-radius:999px}
+.chips button.sos{border-color:var(--red);color:var(--red);font-weight:700}
+form{display:flex;gap:10px;padding:14px;flex-wrap:wrap}
+form input{flex:1 1 220px;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;background:var(--bg);color:var(--ink)}
+.send{background:var(--lid);color:#1a1a1a}
+.mic{background:var(--case);color:#fff}
+.mic.rec{background:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:0 14px 14px;font-size:15px;color:var(--soft)}
+.opts label{display:flex;gap:8px;align-items:center;min-height:40px}
+.opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--case)}
+.opts input[type=range]{width:140px;accent-color:var(--case)}
+.hint{margin:0 14px 14px;padding:10px 14px;border-radius:12px;background:var(--case2);font-size:15px;display:none}
+.hint.show{display:block}
+</style>
+<main class="band" style="padding-top:24px">
+<div class="wrap">
+  <section class="chat" aria-label="Conversación">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f">
+      <input id="q" autocomplete="off" placeholder="Por ejemplo: ¿a qué hora es mi cita?" aria-label="Tu pregunta">
+      <button type="button" class="mic" id="mic">Hablar</button>
+      <button type="submit" class="send">Enviar</button>
+    </form>
+    <p class="hint" id="hint">En el teléfono, toca el micrófono de tu teclado para dictar la pregunta y luego oprime Enviar.</p>
+    <div class="opts">
+      <label><input type="checkbox" id="voz" checked> Leer respuestas en voz alta</label>
+      <label>Umbral <input type="range" id="umb" min="0.05" max="0.8" step="0.05" value="0.2"> <b id="umbv">0.20</b></label>
+      <button type="button" id="clear" style="min-height:40px;padding:4px 14px;background:transparent;border-color:var(--line);color:var(--ink);font-weight:400">Borrar conversación</button>
+    </div>
+  </section>
+
+<style>
+aside{display:grid;gap:18px}
+.card{border:2px solid var(--line);border-radius:22px;padding:18px}
+.card h2{font-size:22px;margin-bottom:10px}
+.rem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rem:first-of-type{border-top:0}
+.time{font-size:26px;font-weight:700;color:var(--case);white-space:nowrap}
+:root:not([data-theme=light]) .time{color:light-dark(var(--case),var(--lid))}
+.rem small{display:block;color:var(--soft);font-size:14px}
+.rem .st{font-size:14px;font-weight:700;white-space:nowrap}
+.rem button{min-height:40px;padding:4px 12px;font-size:15px;background:var(--case2);color:var(--ink);border-color:var(--line)}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alerts li{background:var(--redbg);border-left:4px solid var(--red);border-radius:10px;padding:8px 12px;font-size:15px}
+.alerts li b{color:var(--red)}
+.empty{color:var(--soft);font-size:15px;margin:0}
+.tally{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.tally div{font-size:14px;color:var(--soft)}
+.tally b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.card .row{display:flex;gap:8px;flex-wrap:wrap}
+.card .row button{background:var(--case);color:#fff}
+.card .row button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+</style>
+  <aside>
+    <div class="card">
+      <h2>Recordatorios de hoy</h2>
+      <div id="rems"></div>
+      <p class="note">Simula que llegó la hora: si no hay respuesta, se avisa al familiar.</p>
+    </div>
+    <div class="card">
+      <h2>Avisos al familiar</h2>
+      <ul class="alerts" id="alerts"></ul>
+      <p class="note">Simulado: en el proyecto final aquí se enviaría un correo, WhatsApp o SMS.</p>
+    </div>
+    <div class="card">
+      <h2>Resultados de tus pruebas</h2>
+      <div class="tally"><div><b id="tOk">0</b>correctas</div><div><b id="tBad">0</b>incorrectas</div><div><b id="tTot">0</b>preguntas</div></div>
+      <div class="row"><button type="button" id="copy">Copiar reporte</button></div>
+      <p class="note" id="copyMsg">Marca cada respuesta con Correcta o Incorrecta y copia el reporte para mandarlo al equipo.</p>
+    </div>
+  </aside>
+</div>
+</main>
+
+<style>
+.eval{background:var(--case2)}
+.eval .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+@media(max-width:860px){.eval .wrap{grid-template-columns:minmax(0,1fr)}}
+.eval h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.eval p{margin:0 0 10px;max-width:60ch}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.track{height:22px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--case)}
+:root:not([data-theme=light]) .fill{background:light-dark(var(--case),var(--lid))}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4em}.track{grid-column:1/-1;order:3}}
+.eval select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:4px 10px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+.photo{margin-top:16px;padding:14px;border-radius:14px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
+</style>
+<section class="band eval">
+  <div class="wrap">
+    <div>
+      <h2>¿Qué tan bien entiende?</h2>
+      <p>Se calcula en vivo con las mismas preguntas de validación y prueba del notebook, usando el umbral elegido arriba. El modelo es el mismo: palabras y fragmentos de letras con TF-IDF, comparados con similitud del coseno (65 % / 35 %).</p>
+      <div class="photo"><b>Reconocer medicamento por foto:</b> ese módulo usa el modelo YOLO entrenado en Colab y se prueba desde la interfaz Gradio del notebook; esta página cubre la conversación, la voz y las alertas.</div>
+    </div>
+    <div>
+      <select id="set" aria-label="Conjunto de evaluación"><option value="prueba">Conjunto de prueba</option><option value="validacion">Conjunto de validación</option></select>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+
+<script id="core">
+const BASE=[
+{tema:"recordatorio_medicamento",respuesta:"Claro, te recuerdo tus medicamentos a la hora que me indiques. También puedo avisarte cuando sea la próxima dosis si me dices el horario.",ejemplos:["recuérdame tomar mi pastilla de las 8","a qué hora es mi medicina","qué medicamento me toca ahora","tengo que tomar mis pastillas de la presión","avísame cuando sea hora de mi medicina","qué pastillas tomo en la tarde","recuérdame el jarabe de las 6","cuántas pastillas me tocan hoy"],validacion:"a qué hora tengo que tomar mi medicina",prueba:"me puedes recordar mis pastillas de la mañana"},
+{tema:"confirmar_medicamento",respuesta:"Perfecto, quedó registrado que ya tomaste tu medicamento. Si se te vuelve a olvidar, yo te aviso.",ejemplos:["ya tomé mi pastilla","ya me tomé la medicina","se me olvidó tomar el medicamento","todavía no me tomo la pastilla","ya tomé mis medicamentos de hoy","no he tomado mi pastilla de la tarde","acabo de tomarme la medicina","se me pasó la hora de mi pastilla"],validacion:"ya tomé mi medicamento de hoy",prueba:"se me olvidó por completo tomar mi pastilla"},
+{tema:"recordatorio_cita",respuesta:"Tu próxima cita está programada, te avisaré con tiempo para que te prepares.",ejemplos:["qué cita tengo hoy","recuérdame mi cita con el doctor","a qué hora es mi cita médica","tengo cita el jueves","cuándo es mi próxima consulta","con qué doctor tengo cita esta semana","a dónde tengo que ir a mi cita","tengo cita en el hospital mañana"],validacion:"cuándo es mi próxima cita médica",prueba:"recuérdame a qué hora es mi cita de mañana"},
+{tema:"consulta_general",respuesta:"Hoy tienes tu rutina normal, no tienes pendientes urgentes. Si quieres te digo con calma qué sigue.",ejemplos:["qué me toca hoy","qué tengo pendiente","cuál es mi rutina de hoy","qué día es hoy","qué hora es","qué actividades tengo hoy","qué se supone que haga ahora","qué sigue en mi día"],validacion:"qué pendientes tengo el día de hoy",prueba:"qué actividades me tocan en la tarde"},
+{tema:"solicitud_ayuda",respuesta:"Entendido, le aviso a tu familiar registrado que necesitas ayuda.",ejemplos:["necesito ayuda con algo","llama a mi hija por favor","avísale a mi familia que necesito ayuda","puedes avisarle a mi hijo","necesito que alguien venga a ayudarme","dile a mi nieta que me llame","quiero hablar con mi familia","necesito compañía ahorita"],validacion:"puedes avisarle a mi familia que necesito ayuda",prueba:"llama a mi hijo, necesito que venga"},
+{tema:"emergencia",respuesta:"Voy a avisar de inmediato a tu familiar registrado. Si puedes, quédate quieto y espera ayuda.",ejemplos:["me caí y no puedo levantarme","me siento muy mareado","me duele mucho el pecho","no puedo respirar bien","me voy a desmayar","ayuda me caí","siento que me voy a caer","no me puedo mover"],validacion:"me caí en el baño y no puedo levantarme",prueba:"me duele el pecho y me cuesta respirar"},
+{tema:"saludo",respuesta:"Hola, qué gusto escucharte. ¿En qué te puedo ayudar hoy?",ejemplos:["hola buenos días","hola cómo estás","buenas tardes","hola asistente","buenas noches","hola otra vez","qué tal","hola cómo amaneciste"],validacion:"hola buenos días cómo estás",prueba:"buenas tardes cómo has estado"}];
+const FUERA={validacion:["cómo se prepara un pastel de chocolate","quién ganó el partido de fútbol ayer","cuál es la capital de Francia","cómo se riega un jardín","qué temperatura hace en la playa"],prueba:["cómo se arregla una bicicleta","qué ingredientes lleva una pizza","cuál es el planeta más grande","cómo se afina una guitarra","cuál es el mejor telescopio para principiantes","cómo se hace pan casero"]};
+const SIN="No te entendí bien. ¿Me lo puedes repetir de otra forma? Si es urgente, también puedes pedirle a tu familiar que venga.";
+const URG="Esto suena a una emergencia, ya estoy avisando a tu familiar registrado.";
+const PAL_URG=["caida","cai ","desmay","mareo","pecho","no puedo respirar","no puedo levantarme","no puedo moverme","sangre","convuls","me voy a caer"];
+const VACIAS=new Set(`a al ante bajo con de del desde el en entre hacia hasta la las le les lo los me mi mis para por
+que quien se su sus te tu un una unos unas y o u es son era fue ser como cual cuales donde cuando
+quiero puedo hay esta estan este esto eso ya muy mas pero yo ella ellos tengo tiene hago pueden
+puede algo poner hacer quieren quiere necesito`.split(/\s+/));
+function normalizar(t){t=String(t).toLowerCase().trim().normalize("NFKD").replace(/\p{M}/gu,"");return t.replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function limpiar(t){return normalizar(t).split(" ").filter(p=>p&&!VACIAS.has(p)).join(" ")}
+function wordGrams(d){const tk=d.match(/[\p{L}\p{N}_]{2,}/gu)||[];const g=[...tk];for(let i=0;i+1<tk.length;i++)g.push(tk[i]+" "+tk[i+1]);return g}
+function charGrams(d){const g=[];for(const w0 of d.split(/\s+/).filter(Boolean)){const w=" "+w0+" ";for(let n=3;n<=5;n++){let o=0;g.push(w.slice(0,n));while(o+n<w.length){o++;g.push(w.slice(o,o+n))}if(o===0)break}}return g}
+function tfidf(docs,an,sub){const voc=new Map(),df=[];const cnt=docs.map(d=>{const c=new Map();for(const g of an(d))c.set(g,(c.get(g)||0)+1);for(const g of c.keys()){if(!voc.has(g)){voc.set(g,voc.size);df.push(0)}df[voc.get(g)]++}return c});const N=docs.length,idf=df.map(x=>Math.log((1+N)/(1+x))+1);
+ const vec=c=>{const v=new Map();let s=0;for(const[g,k]of c){if(!voc.has(g))continue;const j=voc.get(g);const x=(sub?1+Math.log(k):k)*idf[j];v.set(j,x);s+=x*x}s=Math.sqrt(s)||1;for(const[j,x]of v)v.set(j,x/s);return v};
+ const M=cnt.map(vec);return{M,tr:d=>{const c=new Map();for(const g of an(d))c.set(g,(c.get(g)||0)+1);return vec(c)}}}
+const dot=(a,b)=>{let s=0;for(const[j,x]of a){const y=b.get(j);if(y)s+=x*y}return s};
+const DATOS=BASE.flatMap(t=>t.ejemplos.map(p=>({tema:t.tema,pregunta:p,respuesta:t.respuesta,limpia:limpiar(p)})));
+const VP=tfidf(DATOS.map(d=>d.limpia),wordGrams,true),VC=tfidf(DATOS.map(d=>d.limpia),charGrams,false);
+function esUrgente(t){const n=normalizar(t);return PAL_URG.some(p=>n.includes(p))}
+function buscar(pregunta,umbral=0.2,topk=3){const q=limpiar(pregunta);if(!q)return{aceptada:false,confianza:0,opciones:[],respuesta:"Dime qué necesitas, por favor.",urgente:false};
+ const qp=VP.tr(q),qc=VC.tr(q);const sc=DATOS.map((d,i)=>0.65*dot(qp,VP.M[i])+0.35*dot(qc,VC.M[i]));
+ const idx=sc.map((s,i)=>i).sort((a,b)=>sc[b]-sc[a]||b-a);const ops=[],vis=new Set();
+ for(const i of idx){const d=DATOS[i];if(vis.has(d.tema))continue;vis.add(d.tema);ops.push({tema:d.tema,similitud:sc[i],ejemplo:d.pregunta,respuesta:d.respuesta});if(ops.length>=topk)break}
+ const m=ops[0],ac=m.similitud>=umbral;const urg=esUrgente(pregunta)&&!(ac&&m.tema==="emergencia");
+ return{aceptada:ac,confianza:m.similitud,opciones:ops,respuesta:ac?m.respuesta:SIN,urgente:urg}}
+function evaluar(conj,umbral){const ps=BASE.map(t=>[t[conj],t.tema]);let t1=0,t3=0,ut=0;for(const[p,tema]of ps){const r=buscar(p,umbral,3);const ts=r.opciones.map(o=>o.tema);t1+=ts[0]===tema;t3+=ts.includes(tema);ut+=r.aceptada&&ts[0]===tema}
+ const rech=FUERA[conj].filter(p=>!buscar(p,umbral).aceptada).length;const n=ps.length;
+ return[["Acierto Top-1",t1/n],["Acierto Top-3",t3/n],["Respuestas correctas entregadas",ut/n],["Rechazo correcto fuera de tema",rech/FUERA[conj].length]]}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NOMBRES={recordatorio_medicamento:"Recordatorio de medicamento",confirmar_medicamento:"Confirmar medicamento",recordatorio_cita:"Recordatorio de cita",consulta_general:"Consulta general",solicitud_ayuda:"Solicitud de ayuda",emergencia:"Emergencia",saludo:"Saludo"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hora=()=>new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+const st={umbral:0.2,pruebas:[],alertas:[],rems:[{id:"r1",tipo:"medicamento",detalle:"Pastilla de la presión",hora:"09:00",estado:"pendiente"},{id:"r2",tipo:"cita",detalle:"Cita con el cardiólogo",hora:"16:00",estado:"pendiente"}]};
+
+function avisar(motivo){st.alertas.unshift({cuando:hora(),motivo});renderAlertas()}
+function renderAlertas(){$("alerts").innerHTML=st.alertas.length?st.alertas.map(a=>`<li><b>${esc(a.cuando)}</b> · Aviso a Luz (hija): ${esc(a.motivo)}</li>`).join(""):'<li style="background:none;border:0;padding:0"><p class="empty">Sin avisos todavía.</p></li>'}
+function renderRems(){$("rems").innerHTML=st.rems.map(r=>`<div class="rem"><span class="time">${r.hora}</span><div>${esc(r.detalle)}<small>${r.tipo==="medicamento"?"Medicamento":"Cita"}</small></div>${r.estado==="pendiente"?`<button type="button" data-r="${r.id}">Llegó la hora</button>`:`<span class="st" style="color:${r.estado==="tomado"?"var(--ok)":"var(--red)"}">${r.estado==="tomado"?"Tomada":"Sin respuesta"}</span>`}</div>`).join("")}
+
+function hablar(t){if(!$("voz").checked||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-MX";const v=speechSynthesis.getVoices().find(v=>/^es[-_]MX/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+function addMe(t){const d=document.createElement("div");d.className="msg me";d.textContent=t;$("log").appendChild(d)}
+function addBot(html,cls){const d=document.createElement("div");d.className="msg bot"+(cls?" "+cls:"");d.innerHTML=html;$("log").appendChild(d);$("log").scrollTop=$("log").scrollHeight;return d}
+
+function procesar(texto,mudo){texto=texto.trim();if(!texto)return;addMe(texto);
+ const r=buscar(texto,st.umbral,3);const tema=r.opciones[0]?.tema;let extra="";
+ if(tema==="confirmar_medicamento"){const rec=st.rems.find(x=>x.tipo==="medicamento"&&x.estado!=="tomado");if(rec){rec.estado="tomado";renderRems();extra="Se marcó como tomada: "+rec.detalle+"."}}
+ const emer=r.aceptada&&tema==="emergencia";
+ if(emer||r.urgente)avisar((emer?"posible emergencia":"palabras de urgencia")+": “"+texto+"”");
+ else if(r.aceptada&&tema==="solicitud_ayuda")avisar("pidió ayuda: “"+texto+"”");
+ const i=st.pruebas.length;st.pruebas.push({pregunta:texto,tema:tema||"—",similitud:r.confianza,respondio:r.aceptada,correcta:null});
+ const tabla=r.opciones.map(o=>`<tr><td>${NOMBRES[o.tema]}</td><td>${esc(o.ejemplo)}</td><td class="n">${o.similitud.toFixed(3)}</td></tr>`).join("");
+ const html=(r.urgente||emer?`<span class="alert">${esc(URG)}</span>`:"")+esc(r.respuesta)+(extra?`<br><b>${esc(extra)}</b>`:"")+
+ `<div class="meta"><span>Tema: <b>${tema?NOMBRES[tema]:"—"}</b></span><span>Similitud ${r.confianza.toFixed(3)}${r.aceptada?"":" · bajo el umbral"}</span>
+ <span class="fb" data-i="${i}"><button type="button" data-v="1">Correcta</button> <button type="button" data-v="0">Incorrecta</button></span>
+ ${tabla?`<details><summary>Ver los 3 temas más parecidos</summary><table><tr><th>Tema</th><th>Ejemplo parecido</th><th>Sim.</th></tr>${tabla}</table></details>`:""}</div>`;
+ addBot(html,(r.urgente||emer)?"urg":"");
+ if(!mudo)hablar((r.urgente||emer?URG+" ":"")+r.respuesta+(extra?" "+extra:""));tally()}
+
+function tally(){const ok=st.pruebas.filter(p=>p.correcta===true).length,bad=st.pruebas.filter(p=>p.correcta===false).length;$("tOk").textContent=ok;$("tBad").textContent=bad;$("tTot").textContent=st.pruebas.length}
+
+$("log").addEventListener("click",e=>{const b=e.target.closest(".fb button");if(!b)return;const g=b.parentElement,i=+g.dataset.i;st.pruebas[i].correcta=b.dataset.v==="1";for(const x of g.children)x.classList.toggle("on",x===b);tally()});
+$("rems").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;const r=st.rems.find(x=>x.id===b.dataset.r);r.estado="sin respuesta";renderRems();
+ const msg=`Recordatorio: ${r.detalle} a las ${r.hora}.`;addBot(`<b>${esc(msg)}</b><div class="meta"><span>No hubo respuesta: se avisó a Luz (hija).</span></div>`);avisar("no respondió al recordatorio de "+r.detalle.toLowerCase());hablar(msg)});
+$("f").addEventListener("submit",e=>{e.preventDefault();const t=$("q").value;$("q").value="";procesar(t)});
+const CHIPS=["Hola, buenos días","¿A qué hora es mi cita con el doctor?","Ya tomé mi pastilla","¿Qué me toca hoy?","Avísale a mi hija que necesito ayuda","Me caí y no puedo levantarme","¿Cómo se prepara un pastel?"];
+$("chips").innerHTML=CHIPS.map((c,i)=>`<button type="button" class="${i===5?"sos":""}">${esc(c)}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)procesar(b.textContent)});
+$("umb").addEventListener("input",e=>{st.umbral=+e.target.value;$("umbv").textContent=st.umbral.toFixed(2);renderEval()});
+$("clear").addEventListener("click",()=>{$("log").innerHTML="";st.pruebas=[];tally();saludo()});
+$("set").addEventListener("change",renderEval);
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$("mic").addEventListener("click",()=>{const showHint=()=>{$("hint").classList.add("show");$("q").focus()};
+ if(!SR){showHint();return}if(rec){rec.stop();return}
+ try{rec=new SR();rec.lang="es-MX";rec.interimResults=false;rec.maxAlternatives=1;$("mic").classList.add("rec");$("mic").textContent="Escuchando…";
+  rec.onresult=e=>{procesar(e.results[0][0].transcript)};rec.onerror=()=>showHint();rec.onend=()=>{rec=null;$("mic").classList.remove("rec");$("mic").textContent="Hablar"};rec.start()}catch(e){rec=null;showHint()}});
+
+function renderEval(){const rows=evaluar($("set").value,st.umbral);$("bars").innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${k}</span><div class="track"><div class="fill" style="width:${(v*100).toFixed(1)}%"></div></div><span class="n">${Math.round(v*100)} %</span></div>`).join("")}
+
+$("copy").addEventListener("click",async()=>{const L=["Pruebas del Asistente para Adultos Mayores","Umbral: "+st.umbral.toFixed(2),""].concat(st.pruebas.map((p,i)=>`${i+1}. "${p.pregunta}" -> ${p.tema} (sim ${p.similitud.toFixed(3)}${p.respondio?"":", no respondió"}) | ${p.correcta===null?"sin marcar":p.correcta?"correcta":"incorrecta"}`));
+ const ok=st.pruebas.filter(p=>p.correcta).length,bad=st.pruebas.filter(p=>p.correcta===false).length;L.push("",`Correctas: ${ok} | Incorrectas: ${bad} | Total: ${st.pruebas.length}`);
+ try{await navigator.clipboard.writeText(L.join("\n"));$("copyMsg").textContent="Reporte copiado. Pégalo en un mensaje o documento."}catch(e){$("copyMsg").textContent="No se pudo copiar automáticamente en este navegador."}});
+
+function saludo(){addBot("Hola, Doña Carmen. Soy tu asistente. Puedes preguntarme por tus medicamentos, tus citas o pedirme que avise a tu familia.")}
+saludo();
+procesar("¿A qué hora es mi cita con el doctor?",true);
+renderRems();renderAlertas();renderEval();
+}
+</script>
+</body>
+</html>
