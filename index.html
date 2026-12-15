@@ -3,279 +3,824 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asistente para Adultos Mayores</title>
-<meta name="claude:search" content="Prototipo web de un asistente conversacional en español para personas mayores: se escribe o dicta una pregunta y responde con texto y voz, detecta emergencias y simula avisos a un familiar. Usa una base de conocimiento con TF-IDF y similitud del coseno, muestra el tema detectado y permite marcar si la respuesta fue correcta. Parece una app de chat con botones grandes, recordatorios de medicamentos y una tabla de evaluación.">
+<title>Asistente Inteligente para el Apoyo de Personas Mayores</title>
+<meta name="description" content="Prototipo de asistente por voz para adultos mayores: recordatorios de medicamentos y citas, alerta a familiares y reconocimiento de medicamentos. TecNM Campus Chilpancingo.">
+<meta name="theme-color" content="#1f5fd6">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday and caring: calm, very legible, big targets for older hands
-   IDEA a weekly pill organizer: deep blue case, sunny lids, one red emergency compartment
-   PICTURE the conversation itself, large bubbles, at the top of the first screen
-   COLOUR ground white / night navy, case blue #1f3c88, lid yellow #ffc83d, alert red #d62828
-   TYPE Atkinson Hyperlegible (made for low vision) for everything
-   LAYOUT laptop: chat left, reminders + alerts right; phone: title, chat, controls, then panels */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#121a2e,#eef1fa);--soft:light-dark(#5a6478,#a9b2c8);--case:#1f3c88;--case2:light-dark(#e8edf9,#17234a);--lid:#ffc83d;--red:#d62828;--redbg:light-dark(#fde8e8,#3a1418);--ok:light-dark(#1d7a46,#5fd393);--line:light-dark(#d5dbe8,#2a3763)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
-button,input,select{font:inherit}
-button{cursor:pointer;min-height:48px;border-radius:14px;border:2px solid transparent;padding:8px 18px;font-weight:700}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lid);outline-offset:2px}
-.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root{
+    --bg:#f7f5f0; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#e4e0d6;
+    --blue:#1f5fd6; --blue-d:#1749a8; --sky:#e8f0fd; --sky2:#cfe0fb;
+    --red:#c8401a; --red-bg:#fdeee8; --green:#1f8a5b; --green-bg:#e6f5ee; --amber:#b7791f; --amber-bg:#fdf4e3;
+    --r:18px; --shadow:0 1px 2px rgba(27,36,48,.06),0 8px 24px rgba(27,36,48,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+  h3{font-size:1.25rem}
+  p{margin:0 0 1em}
+  a{color:var(--blue)}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .kicker{font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.6em}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px}
+  .btn{display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:14px;padding:14px 22px;font:700 1.05rem Nunito,sans-serif;cursor:pointer;text-decoration:none;transition:transform .08s,background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-d)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn-soft{background:var(--sky);color:var(--blue-d)}.btn-soft:hover{background:var(--sky2)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)}
+  nav .brand img{width:32px;height:32px;border-radius:9px}
+  nav .links{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:.95rem}
+  nav .links a{color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--ink)}
+  @media(max-width:860px){nav .links{display:none}}
+
+  /* Hero */
+  .hero{padding:80px 0 64px;border-top:0}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.7rem)}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.95rem;margin:18px 0 28px}
+  .meta b{color:var(--ink)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .phone{background:var(--ink);border-radius:36px;padding:14px;box-shadow:0 30px 60px rgba(27,36,48,.22);max-width:340px;margin-left:auto}
+  .phone .screen{background:var(--bg);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:400px}
+  .bubble{padding:12px 16px;border-radius:18px;max-width:88%;font-size:.98rem;line-height:1.4}
+  .bubble.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+  .bubble.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+  .bubble.alert{background:var(--red-bg);border-color:#f3c7b6;color:#7a2a10}
+  .phone .mic{margin-top:auto;align-self:center;width:72px;height:72px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:30px;box-shadow:0 0 0 10px var(--sky)}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+  /* Demo */
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+  @media(max-width:900px){.demo-grid{grid-template-columns:1fr}}
+  .step{font-weight:800;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+  .who{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .who label{cursor:pointer}
+  .who input{position:absolute;opacity:0}
+  .who span{display:block;padding:10px 18px;border-radius:999px;border:2px solid var(--line);font-weight:700;background:#fff}
+  .who input:checked+span{border-color:var(--blue);background:var(--sky);color:var(--blue-d)}
+  .who input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+  .bigmic{width:100%;min-height:92px;font-size:1.35rem;justify-content:center;border-radius:20px}
+  .bigmic.on{background:var(--red)}
+  .status{text-align:center;color:var(--muted);font-weight:700;margin:10px 0 18px;min-height:1.6em}
+  .ask{display:flex;gap:10px}
+  .ask input{flex:1;min-width:0;font:600 1.05rem Nunito,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+  .ask input:focus{border-color:var(--blue);outline:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 .88rem Nunito,sans-serif;color:var(--muted);cursor:pointer}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .answer{font-size:1.3rem;line-height:1.45;font-weight:700;white-space:pre-line;min-height:3em;margin-bottom:12px}
+  .answer.urgent{color:var(--red)}
+  .heard{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--sky);color:var(--blue-d)}
+  .tag.red{background:var(--red-bg);color:var(--red)}.tag.green{background:var(--green-bg);color:var(--green)}.tag.amber{background:var(--amber-bg);color:var(--amber)}
+  .bars{margin-top:14px;display:grid;gap:10px}
+  .bar .lbl{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700}
+  .bar .lbl small{font-weight:600;color:var(--muted)}
+  .bar .track{height:10px;border-radius:6px;background:#eef0f3;overflow:hidden;margin-top:4px;position:relative}
+  .bar .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .4s}
+  .bar .thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+  details{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  input[type=range]{accent-color:var(--blue);width:200px}
+  .speakbtn{margin-top:4px}
+
+  /* Memoria */
+  .mem-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:32px}
+  @media(max-width:900px){.mem-grid{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .form{display:grid;gap:10px}
+  .form input,.form select{font:600 1rem Nunito,sans-serif;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .log{max-height:280px;overflow:auto;display:grid;gap:8px;margin-top:10px}
+  .log .item{background:var(--red-bg);border-radius:12px;padding:10px 12px;font-size:.9rem}
+  .log .item b{color:var(--red)}
+  .empty{color:var(--muted);font-style:italic}
+  .note{font-size:.9rem;color:var(--muted)}
+  .msg{min-height:1.4em;font-weight:700;font-size:.95rem}
+
+  /* Pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:36px;counter-reset:p}
+  .pipe .s{position:relative;padding:18px 14px 18px 0}
+  .pipe .s::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:12px;position:relative;z-index:1}
+  .pipe .s::after{content:"";position:absolute;top:37px;left:38px;right:0;height:2px;background:var(--line)}
+  .pipe .s:last-child::after{display:none}
+  .pipe h3{font-size:1.02rem;font-family:Nunito,sans-serif;font-weight:800;margin-bottom:.3em}
+  .pipe p{font-size:.9rem;color:var(--muted);margin:0}
+  @media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe .s::after{display:none}}
+  .try{margin-top:28px}
+  .tokens{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tok{font-family:"JetBrains Mono",monospace;font-size:.82rem;background:var(--sky);color:var(--blue-d);padding:3px 8px;border-radius:6px}
+  .tok.x{background:#eef0f3;color:#98a1ad;text-decoration:line-through}
+
+  /* KB */
+  .kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:32px}
+  .kb .card{padding:20px}
+  .kb h3{font-family:Nunito,sans-serif;font-weight:800;font-size:1.02rem}
+  .kb .resp{font-size:.92rem;margin-bottom:10px}
+  .kb ul{margin:0;padding-left:18px;font-size:.85rem;color:var(--muted)}
+  .kb .card.emerg{border-color:#f3c7b6;background:linear-gradient(#fff,#fff8f5)}
+
+  /* Eval */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  @media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}}
+  .metric .v{font-family:Fraunces,serif;font-size:2.6rem;font-weight:700;line-height:1}
+  .metric .k{font-weight:700;color:var(--muted);font-size:.9rem;margin-top:6px}
+  .evaltable td.num,.evaltable th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .ok{color:var(--green);font-weight:800}.bad{color:var(--red);font-weight:800}
+
+  /* Modules */
+  .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+  @media(max-width:900px){.mods{grid-template-columns:1fr}}
+  .mods .ico{font-size:1.8rem;margin-bottom:8px}
+  .mods h3{font-family:Nunito,sans-serif;font-weight:800;font-size:1.1rem}
+  .mods p{font-size:.95rem;color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:.85rem}
+  .flow span{background:var(--sky);color:var(--blue-d);padding:4px 10px;border-radius:8px}
+  .priv{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+  @media(max-width:900px){.priv{grid-template-columns:1fr 1fr}}
+  .priv .card{padding:18px}
+  .priv b{display:block;margin-bottom:4px}
+  .priv p{font-size:.88rem;color:var(--muted);margin:0}
+  .hash{margin-top:24px}
+
+  /* Next */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr}}
+  .two-col ul{padding-left:20px;margin:0}.two-col li{margin-bottom:.5em}
+  footer{background:var(--ink);color:#c9d1db;padding:48px 0;font-size:.95rem}
+  footer b{color:#fff}
+  footer a{color:#9cc0ff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 
-<style>
-header{background:var(--case);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
-header h1{font-size:clamp(28px,4.4vw,44px)}
-header p{margin:6px 0 0;color:#dfe6fb;max-width:60ch}
-.who{display:flex;align-items:center;gap:12px;background:#ffffff1a;border-radius:16px;padding:10px 14px}
-.who b{display:block}
-.who span{color:#dfe6fb;font-size:15px}
-.dot{width:44px;height:44px;border-radius:50%;background:var(--lid);color:var(--case);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
-</style>
-<header class="band">
+<nav>
   <div class="wrap">
-    <div>
-      <h1>Asistente para el apoyo de personas mayores</h1>
-      <p>Prototipo para pruebas. Escribe o dicta lo que dirías al asistente; contesta con texto y en voz alta.</p>
+    <a class="brand" href="#inicio"><img src="data:image/png;base64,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" alt="">Asistente IA</a>
+    <div class="links">
+      <a href="#probar">Probar</a>
+      <a href="#memoria">Recordatorios</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#evaluacion">Evaluación</a>
+      <a href="#modulos">Módulos</a>
     </div>
-    <div class="who"><div class="dot">C</div><div><b>Doña Carmen</b><span>Familiar: Luz (hija) · datos de ejemplo</span></div></div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Avance del proyecto · TecNM Campus Chilpancingo</div>
+      <h1>Asistente Inteligente para el <em>Apoyo de Personas Mayores</em></h1>
+      <p class="lead">Un asistente por voz que recuerda medicamentos y citas, entiende lo que la persona le pide y avisa de inmediato a un familiar cuando algo suena a emergencia.</p>
+      <div class="meta">
+        <span>Integrantes: <b>Castro Suastegui Jeyra</b> · <b>Miranda Castañeda Aranza Monserrat</b></span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#probar">🎙️ Probar el asistente</a>
+        <a class="btn btn-ghost" id="colabLink" href="Asistente_IA_Adultos_Mayores.ipynb">📓 Ver el notebook</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bubble user">¿A qué hora es mi cita con el doctor?</div>
+        <div class="bubble bot">Tu próxima cita está programada, te avisaré con tiempo para que te prepares.</div>
+        <div class="bubble user">Me caí y no puedo levantarme</div>
+        <div class="bubble bot alert">Voy a avisar de inmediato a tu familiar registrado. Si puedes, quédate quieto y espera ayuda.</div>
+        <div class="mic">🎙️</div>
+      </div>
+    </div>
   </div>
 </header>
 
-<style>
-main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
-.chat{border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.log{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:340px;max-height:min(62svh,620px);overflow-y:auto;background:var(--case2)}
-.msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:19px;line-height:1.4}
-.me{align-self:flex-end;background:var(--case);color:#fff;border-bottom-right-radius:6px}
-.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
-.bot.urg{background:var(--redbg);border-color:var(--red)}
-.alert{display:block;font-weight:700;color:var(--red);margin-bottom:6px}
-.meta{margin-top:10px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.meta details{width:100%}
-.meta summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
-.meta table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
-.meta td,.meta th{text-align:left;padding:4px 6px;border-top:1px solid var(--line)}
-.meta td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fb button{min-height:36px;padding:2px 12px;font-size:14px;background:transparent;border-color:var(--line);color:var(--ink)}
-.fb button.on{background:var(--ink);color:var(--bg)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 0;scrollbar-width:thin}
-.chips button{flex:none;min-height:42px;background:var(--case2);color:var(--ink);border-color:var(--line);font-weight:400;font-size:16px;border-radius:999px}
-.chips button.sos{border-color:var(--red);color:var(--red);font-weight:700}
-form{display:flex;gap:10px;padding:14px;flex-wrap:wrap}
-form input{flex:1 1 220px;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;background:var(--bg);color:var(--ink)}
-.send{background:var(--lid);color:#1a1a1a}
-.mic{background:var(--case);color:#fff}
-.mic.rec{background:var(--red)}
-.opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:0 14px 14px;font-size:15px;color:var(--soft)}
-.opts label{display:flex;gap:8px;align-items:center;min-height:40px}
-.opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--case)}
-.opts input[type=range]{width:140px;accent-color:var(--case)}
-.hint{margin:0 14px 14px;padding:10px 14px;border-radius:12px;background:var(--case2);font-size:15px;display:none}
-.hint.show{display:block}
-</style>
-<main class="band" style="padding-top:24px">
-<div class="wrap">
-  <section class="chat" aria-label="Conversación">
-    <div class="log" id="log" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
-    <form id="f">
-      <input id="q" autocomplete="off" placeholder="Por ejemplo: ¿a qué hora es mi cita?" aria-label="Tu pregunta">
-      <button type="button" class="mic" id="mic">Hablar</button>
-      <button type="submit" class="send">Enviar</button>
-    </form>
-    <p class="hint" id="hint">En el teléfono, toca el micrófono de tu teclado para dictar la pregunta y luego oprime Enviar.</p>
-    <div class="opts">
-      <label><input type="checkbox" id="voz" checked> Leer respuestas en voz alta</label>
-      <label>Umbral <input type="range" id="umb" min="0.05" max="0.8" step="0.05" value="0.2"> <b id="umbv">0.20</b></label>
-      <button type="button" id="clear" style="min-height:40px;padding:4px 14px;background:transparent;border-color:var(--line);color:var(--ink);font-weight:400">Borrar conversación</button>
-    </div>
-  </section>
-
-<style>
-aside{display:grid;gap:18px}
-.card{border:2px solid var(--line);border-radius:22px;padding:18px}
-.card h2{font-size:22px;margin-bottom:10px}
-.rem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.rem:first-of-type{border-top:0}
-.time{font-size:26px;font-weight:700;color:var(--case);white-space:nowrap}
-:root:not([data-theme=light]) .time{color:light-dark(var(--case),var(--lid))}
-.rem small{display:block;color:var(--soft);font-size:14px}
-.rem .st{font-size:14px;font-weight:700;white-space:nowrap}
-.rem button{min-height:40px;padding:4px 12px;font-size:15px;background:var(--case2);color:var(--ink);border-color:var(--line)}
-.alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.alerts li{background:var(--redbg);border-left:4px solid var(--red);border-radius:10px;padding:8px 12px;font-size:15px}
-.alerts li b{color:var(--red)}
-.empty{color:var(--soft);font-size:15px;margin:0}
-.tally{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
-.tally div{font-size:14px;color:var(--soft)}
-.tally b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
-.card .row{display:flex;gap:8px;flex-wrap:wrap}
-.card .row button{background:var(--case);color:#fff}
-.card .row button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.note{font-size:14px;color:var(--soft);margin:8px 0 0}
-</style>
-  <aside>
-    <div class="card">
-      <h2>Recordatorios de hoy</h2>
-      <div id="rems"></div>
-      <p class="note">Simula que llegó la hora: si no hay respuesta, se avisa al familiar.</p>
-    </div>
-    <div class="card">
-      <h2>Avisos al familiar</h2>
-      <ul class="alerts" id="alerts"></ul>
-      <p class="note">Simulado: en el proyecto final aquí se enviaría un correo, WhatsApp o SMS.</p>
-    </div>
-    <div class="card">
-      <h2>Resultados de tus pruebas</h2>
-      <div class="tally"><div><b id="tOk">0</b>correctas</div><div><b id="tBad">0</b>incorrectas</div><div><b id="tTot">0</b>preguntas</div></div>
-      <div class="row"><button type="button" id="copy">Copiar reporte</button></div>
-      <p class="note" id="copyMsg">Marca cada respuesta con Correcta o Incorrecta y copia el reporte para mandarlo al equipo.</p>
-    </div>
-  </aside>
-</div>
-</main>
-
-<style>
-.eval{background:var(--case2)}
-.eval .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
-@media(max-width:860px){.eval .wrap{grid-template-columns:minmax(0,1fr)}}
-.eval h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
-.eval p{margin:0 0 10px;max-width:60ch}
-.bars{display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
-.track{height:22px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.fill{height:100%;background:var(--case)}
-:root:not([data-theme=light]) .fill{background:light-dark(var(--case),var(--lid))}
-.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4em}.track{grid-column:1/-1;order:3}}
-.eval select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:4px 10px;background:var(--bg);color:var(--ink);margin-bottom:14px}
-.photo{margin-top:16px;padding:14px;border-radius:14px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
-</style>
-<section class="band eval">
+<section id="probar">
   <div class="wrap">
-    <div>
-      <h2>¿Qué tan bien entiende?</h2>
-      <p>Se calcula en vivo con las mismas preguntas de validación y prueba del notebook, usando el umbral elegido arriba. El modelo es el mismo: palabras y fragmentos de letras con TF-IDF, comparados con similitud del coseno (65 % / 35 %).</p>
-      <div class="photo"><b>Reconocer medicamento por foto:</b> ese módulo usa el modelo YOLO entrenado en Colab y se prueba desde la interfaz Gradio del notebook; esta página cubre la conversación, la voz y las alertas.</div>
-    </div>
-    <div>
-      <select id="set" aria-label="Conjunto de evaluación"><option value="prueba">Conjunto de prueba</option><option value="validacion">Conjunto de validación</option></select>
-      <div class="bars" id="bars"></div>
+    <div class="kicker">Demo en vivo</div>
+    <h2>Pruébalo aquí mismo</h2>
+    <p class="lead">El buscador del notebook está traducido a JavaScript y corre dentro del navegador: mismas frases, misma limpieza y mismas puntuaciones. Puedes hablarle (en Chrome) o escribirle, y te contesta en voz alta.</p>
+
+    <div class="demo-grid">
+      <div class="card">
+        <p class="step">1 · ¿Quién eres?</p>
+        <div class="who" id="who" role="radiogroup" aria-label="Persona que habla"></div>
+
+        <p class="step">2 · Habla o escribe</p>
+        <button class="btn btn-primary bigmic" id="micBtn" type="button">🎙️ Activar modo manos libres</button>
+        <div class="status" id="status" aria-live="polite">Toca el botón y habla con calma.</div>
+        <form class="ask" id="askForm">
+          <label class="sr" for="q">Pregunta</label>
+          <input id="q" autocomplete="off" placeholder="Ej.: ¿a qué hora es mi cita?">
+          <button class="btn btn-soft" type="submit">Preguntar</button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <p class="step">3 · Esto te contesta</p>
+        <div class="heard" id="heard">&nbsp;</div>
+        <div class="answer" id="answer">Aquí aparecerá la respuesta del asistente.</div>
+        <div class="row">
+          <span id="topicTag"></span>
+          <button class="btn btn-soft speakbtn" id="speakBtn" type="button" hidden>🔊 Escuchar otra vez</button>
+        </div>
+        <details id="techDetails">
+          <summary>🔍 Detalles técnicos</summary>
+          <p class="note" style="margin-top:10px">Texto limpio: <code id="cleanText">—</code></p>
+          <div class="row note">
+            <label for="thr">Umbral de similitud</label>
+            <input type="range" id="thr" min="0.05" max="0.80" step="0.05" value="0.20">
+            <b id="thrVal">0.20</b>
+          </div>
+          <div class="bars" id="bars"></div>
+          <p class="note" style="margin-top:10px">La similitud no es una probabilidad: es qué tanto se parece la frase a los ejemplos guardados. Debajo del umbral, el asistente pide que se lo repitan en vez de adivinar.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
 
-<script id="core">
-const BASE=[
-{tema:"recordatorio_medicamento",respuesta:"Claro, te recuerdo tus medicamentos a la hora que me indiques. También puedo avisarte cuando sea la próxima dosis si me dices el horario.",ejemplos:["recuérdame tomar mi pastilla de las 8","a qué hora es mi medicina","qué medicamento me toca ahora","tengo que tomar mis pastillas de la presión","avísame cuando sea hora de mi medicina","qué pastillas tomo en la tarde","recuérdame el jarabe de las 6","cuántas pastillas me tocan hoy"],validacion:"a qué hora tengo que tomar mi medicina",prueba:"me puedes recordar mis pastillas de la mañana"},
-{tema:"confirmar_medicamento",respuesta:"Perfecto, quedó registrado que ya tomaste tu medicamento. Si se te vuelve a olvidar, yo te aviso.",ejemplos:["ya tomé mi pastilla","ya me tomé la medicina","se me olvidó tomar el medicamento","todavía no me tomo la pastilla","ya tomé mis medicamentos de hoy","no he tomado mi pastilla de la tarde","acabo de tomarme la medicina","se me pasó la hora de mi pastilla"],validacion:"ya tomé mi medicamento de hoy",prueba:"se me olvidó por completo tomar mi pastilla"},
-{tema:"recordatorio_cita",respuesta:"Tu próxima cita está programada, te avisaré con tiempo para que te prepares.",ejemplos:["qué cita tengo hoy","recuérdame mi cita con el doctor","a qué hora es mi cita médica","tengo cita el jueves","cuándo es mi próxima consulta","con qué doctor tengo cita esta semana","a dónde tengo que ir a mi cita","tengo cita en el hospital mañana"],validacion:"cuándo es mi próxima cita médica",prueba:"recuérdame a qué hora es mi cita de mañana"},
-{tema:"consulta_general",respuesta:"Hoy tienes tu rutina normal, no tienes pendientes urgentes. Si quieres te digo con calma qué sigue.",ejemplos:["qué me toca hoy","qué tengo pendiente","cuál es mi rutina de hoy","qué día es hoy","qué hora es","qué actividades tengo hoy","qué se supone que haga ahora","qué sigue en mi día"],validacion:"qué pendientes tengo el día de hoy",prueba:"qué actividades me tocan en la tarde"},
-{tema:"solicitud_ayuda",respuesta:"Entendido, le aviso a tu familiar registrado que necesitas ayuda.",ejemplos:["necesito ayuda con algo","llama a mi hija por favor","avísale a mi familia que necesito ayuda","puedes avisarle a mi hijo","necesito que alguien venga a ayudarme","dile a mi nieta que me llame","quiero hablar con mi familia","necesito compañía ahorita"],validacion:"puedes avisarle a mi familia que necesito ayuda",prueba:"llama a mi hijo, necesito que venga"},
-{tema:"emergencia",respuesta:"Voy a avisar de inmediato a tu familiar registrado. Si puedes, quédate quieto y espera ayuda.",ejemplos:["me caí y no puedo levantarme","me siento muy mareado","me duele mucho el pecho","no puedo respirar bien","me voy a desmayar","ayuda me caí","siento que me voy a caer","no me puedo mover"],validacion:"me caí en el baño y no puedo levantarme",prueba:"me duele el pecho y me cuesta respirar"},
-{tema:"saludo",respuesta:"Hola, qué gusto escucharte. ¿En qué te puedo ayudar hoy?",ejemplos:["hola buenos días","hola cómo estás","buenas tardes","hola asistente","buenas noches","hola otra vez","qué tal","hola cómo amaneciste"],validacion:"hola buenos días cómo estás",prueba:"buenas tardes cómo has estado"}];
-const FUERA={validacion:["cómo se prepara un pastel de chocolate","quién ganó el partido de fútbol ayer","cuál es la capital de Francia","cómo se riega un jardín","qué temperatura hace en la playa"],prueba:["cómo se arregla una bicicleta","qué ingredientes lleva una pizza","cuál es el planeta más grande","cómo se afina una guitarra","cuál es el mejor telescopio para principiantes","cómo se hace pan casero"]};
-const SIN="No te entendí bien. ¿Me lo puedes repetir de otra forma? Si es urgente, también puedes pedirle a tu familiar que venga.";
-const URG="Esto suena a una emergencia, ya estoy avisando a tu familiar registrado.";
-const PAL_URG=["caida","cai ","desmay","mareo","pecho","no puedo respirar","no puedo levantarme","no puedo moverme","sangre","convuls","me voy a caer"];
-const VACIAS=new Set(`a al ante bajo con de del desde el en entre hacia hasta la las le les lo los me mi mis para por
-que quien se su sus te tu un una unos unas y o u es son era fue ser como cual cuales donde cuando
-quiero puedo hay esta estan este esto eso ya muy mas pero yo ella ellos tengo tiene hago pueden
-puede algo poner hacer quieren quiere necesito`.split(/\s+/));
-function normalizar(t){t=String(t).toLowerCase().trim().normalize("NFKD").replace(/\p{M}/gu,"");return t.replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
-function limpiar(t){return normalizar(t).split(" ").filter(p=>p&&!VACIAS.has(p)).join(" ")}
-function wordGrams(d){const tk=d.match(/[\p{L}\p{N}_]{2,}/gu)||[];const g=[...tk];for(let i=0;i+1<tk.length;i++)g.push(tk[i]+" "+tk[i+1]);return g}
-function charGrams(d){const g=[];for(const w0 of d.split(/\s+/).filter(Boolean)){const w=" "+w0+" ";for(let n=3;n<=5;n++){let o=0;g.push(w.slice(0,n));while(o+n<w.length){o++;g.push(w.slice(o,o+n))}if(o===0)break}}return g}
-function tfidf(docs,an,sub){const voc=new Map(),df=[];const cnt=docs.map(d=>{const c=new Map();for(const g of an(d))c.set(g,(c.get(g)||0)+1);for(const g of c.keys()){if(!voc.has(g)){voc.set(g,voc.size);df.push(0)}df[voc.get(g)]++}return c});const N=docs.length,idf=df.map(x=>Math.log((1+N)/(1+x))+1);
- const vec=c=>{const v=new Map();let s=0;for(const[g,k]of c){if(!voc.has(g))continue;const j=voc.get(g);const x=(sub?1+Math.log(k):k)*idf[j];v.set(j,x);s+=x*x}s=Math.sqrt(s)||1;for(const[j,x]of v)v.set(j,x/s);return v};
- const M=cnt.map(vec);return{M,tr:d=>{const c=new Map();for(const g of an(d))c.set(g,(c.get(g)||0)+1);return vec(c)}}}
-const dot=(a,b)=>{let s=0;for(const[j,x]of a){const y=b.get(j);if(y)s+=x*y}return s};
-const DATOS=BASE.flatMap(t=>t.ejemplos.map(p=>({tema:t.tema,pregunta:p,respuesta:t.respuesta,limpia:limpiar(p)})));
-const VP=tfidf(DATOS.map(d=>d.limpia),wordGrams,true),VC=tfidf(DATOS.map(d=>d.limpia),charGrams,false);
-function esUrgente(t){const n=normalizar(t);return PAL_URG.some(p=>n.includes(p))}
-function buscar(pregunta,umbral=0.2,topk=3){const q=limpiar(pregunta);if(!q)return{aceptada:false,confianza:0,opciones:[],respuesta:"Dime qué necesitas, por favor.",urgente:false};
- const qp=VP.tr(q),qc=VC.tr(q);const sc=DATOS.map((d,i)=>0.65*dot(qp,VP.M[i])+0.35*dot(qc,VC.M[i]));
- const idx=sc.map((s,i)=>i).sort((a,b)=>sc[b]-sc[a]||b-a);const ops=[],vis=new Set();
- for(const i of idx){const d=DATOS[i];if(vis.has(d.tema))continue;vis.add(d.tema);ops.push({tema:d.tema,similitud:sc[i],ejemplo:d.pregunta,respuesta:d.respuesta});if(ops.length>=topk)break}
- const m=ops[0],ac=m.similitud>=umbral;const urg=esUrgente(pregunta)&&!(ac&&m.tema==="emergencia");
- return{aceptada:ac,confianza:m.similitud,opciones:ops,respuesta:ac?m.respuesta:SIN,urgente:urg}}
-function evaluar(conj,umbral){const ps=BASE.map(t=>[t[conj],t.tema]);let t1=0,t3=0,ut=0;for(const[p,tema]of ps){const r=buscar(p,umbral,3);const ts=r.opciones.map(o=>o.tema);t1+=ts[0]===tema;t3+=ts.includes(tema);ut+=r.aceptada&&ts[0]===tema}
- const rech=FUERA[conj].filter(p=>!buscar(p,umbral).aceptada).length;const n=ps.length;
- return[["Acierto Top-1",t1/n],["Acierto Top-3",t3/n],["Respuestas correctas entregadas",ut/n],["Rechazo correcto fuera de tema",rech/FUERA[conj].length]]}
-</script>
+<section id="memoria">
+  <div class="wrap">
+    <div class="kicker">Recordatorios y alerta a familiares</div>
+    <h2>Cada persona avisa a <em style="font-style:normal;color:var(--blue)">su</em> familiar</h2>
+    <p class="lead">Si el asistente detecta una emergencia, o la persona no responde a un recordatorio, queda registrado un aviso para el familiar de esa persona. Cuando dice “ya tomé mi pastilla”, su recordatorio se marca como respondido. Los datos se guardan solo en este navegador.</p>
+
+    <div class="mem-grid">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <h3 style="margin:0">Personas y recordatorios</h3>
+          <div class="row">
+            <label class="note" for="hora">Simular hora</label>
+            <input type="time" id="hora" value="09:00" style="font:600 1rem Nunito;padding:6px 8px;border-radius:10px;border:2px solid var(--line)">
+            <button class="btn btn-soft" id="checkBtn" type="button" style="padding:9px 14px">🔔 Revisar</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto"><table id="remTable"></table></div>
+        <div class="msg" id="checkMsg" aria-live="polite"></div>
+      </div>
+
+      <div style="display:grid;gap:24px">
+        <div class="card">
+          <h3>Historial de alertas</h3>
+          <div class="log" id="log"></div>
+          <button class="btn btn-ghost" id="resetBtn" type="button" style="margin-top:14px;padding:8px 14px;font-size:.9rem">Reiniciar datos de ejemplo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mem-grid" style="grid-template-columns:1fr 1fr">
+      <form class="card form" id="personForm">
+        <h3>👪 Registrar a una persona</h3>
+        <input id="pNombre" placeholder="Nombre de la persona mayor (Ej.: Doña Rosa)" required>
+        <input id="pFamiliar" placeholder="Familiar de contacto (Ej.: Ana, hija)" required>
+        <input id="pContacto" placeholder="Contacto del familiar (Ej.: ana@ejemplo.com)" required>
+        <button class="btn btn-primary" type="submit">Registrar</button>
+        <div class="msg" id="personMsg" aria-live="polite"></div>
+      </form>
+      <form class="card form" id="remForm">
+        <h3>🗓️ Agregar recordatorio</h3>
+        <select id="rUsuario" aria-label="Persona"></select>
+        <div class="two">
+          <select id="rTipo" aria-label="Tipo"><option value="medicamento">Medicamento</option><option value="cita">Cita</option></select>
+          <input type="time" id="rHora" value="20:00" aria-label="Hora" required>
+        </div>
+        <input id="rDetalle" placeholder="Detalle (Ej.: pastilla del colesterol)" required>
+        <button class="btn btn-primary" type="submit">Agregar</button>
+        <div class="msg" id="remMsg" aria-live="polite"></div>
+      </form>
+    </div>
+    <p class="note" style="margin-top:16px">En el prototipo el aviso queda en el historial; para la entrega final se conectaría una API real de correo, WhatsApp o SMS.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="kicker">Comprensión de lenguaje</div>
+    <h2>Cómo decide qué contestar</h2>
+    <p class="lead">El asistente no inventa respuestas: busca en una base de conocimiento cuál tema se parece más a lo que dijo la persona y devuelve la respuesta ya redactada para ese tema.</p>
+    <div class="pipe">
+      <div class="s"><h3>Escuchar</h3><p>Voz a texto en español de México.</p></div>
+      <div class="s"><h3>Limpiar</h3><p>Minúsculas, sin acentos ni signos, sin palabras vacías.</p></div>
+      <div class="s"><h3>TF-IDF</h3><p>Palabras (1–2) y fragmentos de 3 a 5 letras.</p></div>
+      <div class="s"><h3>Coseno</h3><p>65 % palabras + 35 % letras contra los 56 ejemplos.</p></div>
+      <div class="s"><h3>Umbral</h3><p>Si no llega a 0.20, pide que lo repitan.</p></div>
+      <div class="s"><h3>Actuar</h3><p>Responde con voz y, si es emergencia, avisa al familiar.</p></div>
+    </div>
+
+    <div class="card try">
+      <h3>Mira la limpieza en acción</h3>
+      <form class="ask" id="cleanForm">
+        <label class="sr" for="cleanIn">Frase</label>
+        <input id="cleanIn" value="¿A qué hora es mi CITA? No me han avisado...">
+      </form>
+      <div class="tokens" id="tokens"></div>
+      <p class="note" style="margin:10px 0 0">Las palabras tachadas se descartan porque no ayudan a distinguir un tema de otro.</p>
+    </div>
+
+    <h3 style="margin-top:48px">La base de conocimiento: 7 temas, 56 frases de ejemplo</h3>
+    <div class="kb" id="kb"></div>
+  </div>
+</section>
+
+<section id="evaluacion">
+  <div class="wrap">
+    <div class="kicker">Evaluación</div>
+    <h2>¿Qué tan bien funciona?</h2>
+    <p class="lead">Se mide con frases que el asistente nunca vio: una de validación y una de prueba por tema, más preguntas ajenas al proyecto (recetas, fútbol, planetas) que debería rechazar. Estos números se calculan en vivo en tu navegador.</p>
+    <div class="metrics" id="metrics"></div>
+    <p class="note" style="margin-top:10px">Conjunto de prueba con el umbral final de 0.20.</p>
+
+    <div class="mem-grid" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h3>Calibración del umbral (validación)</h3>
+        <div style="overflow-x:auto"><table class="evaltable" id="thrTable"></table></div>
+      </div>
+      <div class="card">
+        <h3>Frases de prueba, una por una</h3>
+        <div style="overflow-x:auto"><table class="evaltable" id="testTable"></table></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px"><b>Limitaciones:</b> funciona bien cuando la pregunta comparte palabras con los ejemplos, pero no entiende preguntas con dos temas a la vez ni sinónimos que no estén contemplados. Una mejora para la entrega final es usar embeddings de oraciones en lugar de solo TF-IDF.</p>
+  </div>
+</section>
+
+<section id="modulos">
+  <div class="wrap">
+    <div class="kicker">Lo demás que hace el notebook</div>
+    <h2>Módulos del prototipo</h2>
+    <div class="mods">
+      <div class="card">
+        <div class="ico">🔊</div>
+        <h3>Voz de entrada y salida</h3>
+        <p>La respuesta se convierte en audio con gTTS y la voz de la persona se transcribe con SpeechRecognition (es-MX). Aquí en la página se usa la voz del propio navegador.</p>
+      </div>
+      <div class="card">
+        <div class="ico">💊</div>
+        <h3>Medicamentos por foto (YOLOv8)</h3>
+        <p>Ajuste fino de YOLOv8n con el dataset <a href="https://universe.roboflow.com/yolo-m9uwg/pilldetection-asysy" target="_blank" rel="noopener">PillDetection</a> de Roboflow, más pruebas con fotos propias.</p>
+        <div class="flow"><span>Foto</span>→<span>YOLO</span>→<span>Medicamento</span>→<span>Voz</span></div>
+      </div>
+      <div class="card">
+        <div class="ico">📱</div>
+        <h3>Interfaz en Gradio</h3>
+        <p>Tres pestañas con letra y botones grandes: hablar con el asistente (con modo manos libres), foto del medicamento y registro de personas. Se instala como app en el celular.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">El modelo de visión necesita Python y GPU, así que corre en Google Colab y no en esta página.</p>
+
+    <h3 style="margin-top:48px">Privacidad y manejo de datos</h3>
+    <p class="lead" style="font-size:1rem">El asistente maneja rutinas, medicamentos y contactos de una persona mayor. Estos son los principios para la versión final:</p>
+    <div class="priv">
+      <div class="card"><b>Mínimo necesario</b><p>Solo lo que el sistema ocupa para funcionar.</p></div>
+      <div class="card"><b>Acceso restringido</b><p>Visible solo para la persona y su familiar.</p></div>
+      <div class="card"><b>Contacto cifrado</b><p>El teléfono o correo, nunca en texto plano.</p></div>
+      <div class="card"><b>Derecho a borrar</b><p>El historial se puede eliminar cuando se pida.</p></div>
+      <div class="card"><b>Transparencia</b><p>Saber qué se guarda y para qué.</p></div>
+    </div>
+    <div class="card hash">
+      <h3>Identificador anónimo (SHA-256)</h3>
+      <form class="ask" id="hashForm">
+        <label class="sr" for="hashIn">Nombre</label>
+        <input id="hashIn" value="Doña Carmen">
+        <code id="hashOut" style="align-self:center;font-size:1.1rem;padding:0 10px">…</code>
+      </form>
+      <p class="note" style="margin:10px 0 0">En vez de guardar el nombre completo se guarda este código de 10 caracteres, el mismo que calcula <code>id_anonimo()</code> en el notebook.</p>
+    </div>
+  </div>
+</section>
+
+<section id="siguientes">
+  <div class="wrap">
+    <div class="kicker">Conclusión</div>
+    <h2>Dónde va el proyecto</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>✅ Lo que ya se tiene</h3>
+        <ul>
+          <li>Comprensión de lenguaje con base de conocimiento, TF-IDF y similitud del coseno, calibrada y evaluada.</li>
+          <li>Respuesta por voz y reconocimiento de voz en vivo.</li>
+          <li>Recordatorios con memoria en Google Drive y alerta automática al familiar de cada persona.</li>
+          <li>Reconocimiento de medicamentos por foto con YOLO.</li>
+          <li>Interfaz en Gradio con enlace compartible y modo manos libres.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛠️ Lo que falta</h3>
+        <ul>
+          <li>Ampliar la base de conocimiento y el dataset de imágenes con casos reales.</li>
+          <li>Más épocas de entrenamiento para YOLO.</li>
+          <li>Reconocimiento de voz más robusto ante ruido y acentos.</li>
+          <li>Pruebas con usuarios reales a mayor escala.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Asistente Inteligente para el Apoyo de Personas Mayores</b><br>
+    Tecnológico Nacional de México, Campus Chilpancingo<br>
+    Castro Suastegui Jeyra · Miranda Castañeda Aranza Monserrat</p>
+    <p class="mono" style="font-size:.85rem;opacity:.75;margin:0">Proyecto escolar · Prototipo con fines académicos, no sustituye la atención médica ni los servicios de emergencia.</p>
+  </div>
+</footer>
 
 <script>
-{
-const $=id=>document.getElementById(id);
-const NOMBRES={recordatorio_medicamento:"Recordatorio de medicamento",confirmar_medicamento:"Confirmar medicamento",recordatorio_cita:"Recordatorio de cita",consulta_general:"Consulta general",solicitud_ayuda:"Solicitud de ayuda",emergencia:"Emergencia",saludo:"Saludo"};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const hora=()=>new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
-const st={umbral:0.2,pruebas:[],alertas:[],rems:[{id:"r1",tipo:"medicamento",detalle:"Pastilla de la presión",hora:"09:00",estado:"pendiente"},{id:"r2",tipo:"cita",detalle:"Cita con el cardiólogo",hora:"16:00",estado:"pendiente"}]};
+// Motor del asistente: mismo método que el notebook (limpieza + TF-IDF de palabras y de caracteres + similitud del coseno)
+const Motor = (function () {
+  const PALABRAS_VACIAS = new Set(`a al ante bajo con de del desde el en entre hacia hasta la las le les lo los me mi mis para por
+que quien se su sus te tu un una unos unas y o u es son era fue ser como cual cuales donde cuando
+quiero puedo hay esta estan este esto eso ya muy mas pero yo ella ellos tengo tiene hago pueden
+puede algo poner hacer quieren quiere necesito`.split(/\s+/).filter(Boolean));
 
-function avisar(motivo){st.alertas.unshift({cuando:hora(),motivo});renderAlertas()}
-function renderAlertas(){$("alerts").innerHTML=st.alertas.length?st.alertas.map(a=>`<li><b>${esc(a.cuando)}</b> · Aviso a Luz (hija): ${esc(a.motivo)}</li>`).join(""):'<li style="background:none;border:0;padding:0"><p class="empty">Sin avisos todavía.</p></li>'}
-function renderRems(){$("rems").innerHTML=st.rems.map(r=>`<div class="rem"><span class="time">${r.hora}</span><div>${esc(r.detalle)}<small>${r.tipo==="medicamento"?"Medicamento":"Cita"}</small></div>${r.estado==="pendiente"?`<button type="button" data-r="${r.id}">Llegó la hora</button>`:`<span class="st" style="color:${r.estado==="tomado"?"var(--ok)":"var(--red)"}">${r.estado==="tomado"?"Tomada":"Sin respuesta"}</span>`}</div>`).join("")}
+  const MENSAJE_SIN_RESPUESTA = "No te entendí bien. ¿Me lo puedes repetir de otra forma? Si es urgente, también puedes pedirle a tu familiar que venga.";
+  const MENSAJE_URGENCIA = "⚠️ Esto suena a una emergencia, ya estoy avisando a tu familiar registrado.";
+  const PALABRAS_URGENCIA = ["caida", "cai ", "desmay", "mareo", "pecho", "no puedo respirar",
+    "no puedo levantarme", "no puedo moverme", "sangre", "convuls", "me voy a caer"];
 
-function hablar(t){if(!$("voz").checked||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-MX";const v=speechSynthesis.getVoices().find(v=>/^es[-_]MX/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+  function normalizar(texto) {
+    let t = String(texto).toLowerCase().trim().normalize("NFKD").replace(/\p{M}/gu, "");
+    t = t.replace(/[^a-z0-9 ]/g, " ");
+    return t.replace(/\s+/g, " ").trim();
+  }
+  function limpiar(texto) {
+    return normalizar(texto).split(" ").filter(p => p && !PALABRAS_VACIAS.has(p)).join(" ");
+  }
+  function esUrgente(texto) {
+    const t = normalizar(texto);
+    return PALABRAS_URGENCIA.some(p => t.includes(p));
+  }
 
-function addMe(t){const d=document.createElement("div");d.className="msg me";d.textContent=t;$("log").appendChild(d)}
-function addBot(html,cls){const d=document.createElement("div");d.className="msg bot"+(cls?" "+cls:"");d.innerHTML=html;$("log").appendChild(d);$("log").scrollTop=$("log").scrollHeight;return d}
+  // Analizadores equivalentes a los de scikit-learn
+  function analizadorPalabras(doc) {
+    const tokens = (doc.toLowerCase().match(/[\p{L}\p{N}_]{2,}/gu) || []);
+    const out = tokens.slice();
+    for (let i = 0; i + 1 < tokens.length; i++) out.push(tokens[i] + " " + tokens[i + 1]);
+    return out;
+  }
+  function analizadorCaracteres(doc) {
+    const out = [];
+    for (const palabra of doc.toLowerCase().replace(/\s\s+/g, " ").split(/\s+/).filter(Boolean)) {
+      const w = " " + palabra + " ";
+      for (let n = 3; n <= 5; n++) {
+        let off = 0;
+        out.push(w.slice(off, off + n));
+        while (off + n < w.length) { off++; out.push(w.slice(off, off + n)); }
+        if (off === 0) break;
+      }
+    }
+    return out;
+  }
 
-function procesar(texto,mudo){texto=texto.trim();if(!texto)return;addMe(texto);
- const r=buscar(texto,st.umbral,3);const tema=r.opciones[0]?.tema;let extra="";
- if(tema==="confirmar_medicamento"){const rec=st.rems.find(x=>x.tipo==="medicamento"&&x.estado!=="tomado");if(rec){rec.estado="tomado";renderRems();extra="Se marcó como tomada: "+rec.detalle+"."}}
- const emer=r.aceptada&&tema==="emergencia";
- if(emer||r.urgente)avisar((emer?"posible emergencia":"palabras de urgencia")+": “"+texto+"”");
- else if(r.aceptada&&tema==="solicitud_ayuda")avisar("pidió ayuda: “"+texto+"”");
- const i=st.pruebas.length;st.pruebas.push({pregunta:texto,tema:tema||"—",similitud:r.confianza,respondio:r.aceptada,correcta:null});
- const tabla=r.opciones.map(o=>`<tr><td>${NOMBRES[o.tema]}</td><td>${esc(o.ejemplo)}</td><td class="n">${o.similitud.toFixed(3)}</td></tr>`).join("");
- const html=(r.urgente||emer?`<span class="alert">${esc(URG)}</span>`:"")+esc(r.respuesta)+(extra?`<br><b>${esc(extra)}</b>`:"")+
- `<div class="meta"><span>Tema: <b>${tema?NOMBRES[tema]:"—"}</b></span><span>Similitud ${r.confianza.toFixed(3)}${r.aceptada?"":" · bajo el umbral"}</span>
- <span class="fb" data-i="${i}"><button type="button" data-v="1">Correcta</button> <button type="button" data-v="0">Incorrecta</button></span>
- ${tabla?`<details><summary>Ver los 3 temas más parecidos</summary><table><tr><th>Tema</th><th>Ejemplo parecido</th><th>Sim.</th></tr>${tabla}</table></details>`:""}</div>`;
- addBot(html,(r.urgente||emer)?"urg":"");
- if(!mudo)hablar((r.urgente||emer?URG+" ":"")+r.respuesta+(extra?" "+extra:""));tally()}
+  function crearVectorizador(analizador, sublineal) {
+    let idf = new Map();
+    function contar(doc) {
+      const c = new Map();
+      for (const t of analizador(doc)) if (idf.size === 0 || idf.has(t)) c.set(t, (c.get(t) || 0) + 1);
+      return c;
+    }
+    function vectorizar(doc) {
+      const c = contar(doc), v = new Map();
+      let norma = 0;
+      for (const [t, n] of c) {
+        if (!idf.has(t)) continue;
+        const x = (sublineal ? 1 + Math.log(n) : n) * idf.get(t);
+        v.set(t, x); norma += x * x;
+      }
+      norma = Math.sqrt(norma);
+      if (norma > 0) for (const [t, x] of v) v.set(t, x / norma);
+      return v;
+    }
+    function ajustar(docs) {
+      const df = new Map();
+      for (const d of docs) for (const t of new Set(analizador(d))) df.set(t, (df.get(t) || 0) + 1);
+      const n = docs.length;
+      idf = new Map();
+      for (const [t, f] of df) idf.set(t, Math.log((1 + n) / (1 + f)) + 1);
+      return docs.map(vectorizar);
+    }
+    return { ajustar, vectorizar, get tamano() { return idf.size; } };
+  }
+  function coseno(a, b) {
+    let s = 0;
+    const [p, g] = a.size < b.size ? [a, b] : [b, a];
+    for (const [t, x] of p) { const y = g.get(t); if (y) s += x * y; }
+    return s;
+  }
 
-function tally(){const ok=st.pruebas.filter(p=>p.correcta===true).length,bad=st.pruebas.filter(p=>p.correcta===false).length;$("tOk").textContent=ok;$("tBad").textContent=bad;$("tTot").textContent=st.pruebas.length}
+  let datos = [], vPal, vCar, mPal, mCar;
 
-$("log").addEventListener("click",e=>{const b=e.target.closest(".fb button");if(!b)return;const g=b.parentElement,i=+g.dataset.i;st.pruebas[i].correcta=b.dataset.v==="1";for(const x of g.children)x.classList.toggle("on",x===b);tally()});
-$("rems").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;const r=st.rems.find(x=>x.id===b.dataset.r);r.estado="sin respuesta";renderRems();
- const msg=`Recordatorio: ${r.detalle} a las ${r.hora}.`;addBot(`<b>${esc(msg)}</b><div class="meta"><span>No hubo respuesta: se avisó a Luz (hija).</span></div>`);avisar("no respondió al recordatorio de "+r.detalle.toLowerCase());hablar(msg)});
-$("f").addEventListener("submit",e=>{e.preventDefault();const t=$("q").value;$("q").value="";procesar(t)});
-const CHIPS=["Hola, buenos días","¿A qué hora es mi cita con el doctor?","Ya tomé mi pastilla","¿Qué me toca hoy?","Avísale a mi hija que necesito ayuda","Me caí y no puedo levantarme","¿Cómo se prepara un pastel?"];
-$("chips").innerHTML=CHIPS.map((c,i)=>`<button type="button" class="${i===5?"sos":""}">${esc(c)}</button>`).join("");
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)procesar(b.textContent)});
-$("umb").addEventListener("input",e=>{st.umbral=+e.target.value;$("umbv").textContent=st.umbral.toFixed(2);renderEval()});
-$("clear").addEventListener("click",()=>{$("log").innerHTML="";st.pruebas=[];tally();saludo()});
-$("set").addEventListener("change",renderEval);
+  function entrenar(base) {
+    datos = [];
+    for (const t of base) for (const p of t.ejemplos)
+      datos.push({ tema: t.tema, pregunta: p, respuesta: t.respuesta, limpia: limpiar(p) });
+    vPal = crearVectorizador(analizadorPalabras, true);
+    vCar = crearVectorizador(analizadorCaracteres, false);
+    mPal = vPal.ajustar(datos.map(d => d.limpia));
+    mCar = vCar.ajustar(datos.map(d => d.limpia));
+    return { ejemplos: datos.length, vocabPalabras: vPal.tamano, vocabCaracteres: vCar.tamano };
+  }
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
-$("mic").addEventListener("click",()=>{const showHint=()=>{$("hint").classList.add("show");$("q").focus()};
- if(!SR){showHint();return}if(rec){rec.stop();return}
- try{rec=new SR();rec.lang="es-MX";rec.interimResults=false;rec.maxAlternatives=1;$("mic").classList.add("rec");$("mic").textContent="Escuchando…";
-  rec.onresult=e=>{procesar(e.results[0][0].transcript)};rec.onerror=()=>showHint();rec.onend=()=>{rec=null;$("mic").classList.remove("rec");$("mic").textContent="Hablar"};rec.start()}catch(e){rec=null;showHint()}});
+  function puntuar(consulta) {
+    const qp = vPal.vectorizar(consulta), qc = vCar.vectorizar(consulta);
+    return datos.map((d, i) => 0.65 * coseno(qp, mPal[i]) + 0.35 * coseno(qc, mCar[i]));
+  }
 
-function renderEval(){const rows=evaluar($("set").value,st.umbral);$("bars").innerHTML=rows.map(([k,v])=>`<div class="bar"><span>${k}</span><div class="track"><div class="fill" style="width:${(v*100).toFixed(1)}%"></div></div><span class="n">${Math.round(v*100)} %</span></div>`).join("")}
+  function buscar(pregunta, umbral = 0.20, topK = 3) {
+    const consulta = limpiar(pregunta);
+    if (!consulta) return { aceptada: false, confianza: 0, opciones: [], respuesta: "Dime qué necesitas, por favor.", limpia: "" };
+    const p = puntuar(consulta);
+    const orden = p.map((s, i) => i).sort((a, b) => p[b] - p[a] || b - a);
+    const opciones = [], vistos = new Set();
+    for (const i of orden) {
+      const f = datos[i];
+      if (vistos.has(f.tema)) continue;
+      vistos.add(f.tema);
+      opciones.push({ tema: f.tema, similitud: p[i], ejemplo_parecido: f.pregunta, respuesta: f.respuesta });
+      if (opciones.length >= topK) break;
+    }
+    const mejor = opciones[0];
+    const aceptada = mejor.similitud >= umbral;
+    let respuesta = aceptada ? mejor.respuesta : MENSAJE_SIN_RESPUESTA;
+    const urgente = esUrgente(pregunta);
+    if (urgente && !(aceptada && mejor.tema === "emergencia")) respuesta = MENSAJE_URGENCIA + "\n\n" + respuesta;
+    return { aceptada, confianza: mejor.similitud, opciones, respuesta, limpia: consulta, urgente };
+  }
 
-$("copy").addEventListener("click",async()=>{const L=["Pruebas del Asistente para Adultos Mayores","Umbral: "+st.umbral.toFixed(2),""].concat(st.pruebas.map((p,i)=>`${i+1}. "${p.pregunta}" -> ${p.tema} (sim ${p.similitud.toFixed(3)}${p.respondio?"":", no respondió"}) | ${p.correcta===null?"sin marcar":p.correcta?"correcta":"incorrecta"}`));
- const ok=st.pruebas.filter(p=>p.correcta).length,bad=st.pruebas.filter(p=>p.correcta===false).length;L.push("",`Correctas: ${ok} | Incorrectas: ${bad} | Total: ${st.pruebas.length}`);
- try{await navigator.clipboard.writeText(L.join("\n"));$("copyMsg").textContent="Reporte copiado. Pégalo en un mensaje o documento."}catch(e){$("copyMsg").textContent="No se pudo copiar automáticamente en este navegador."}});
+  function evaluar(preguntasTema, preguntasAjenas, umbral) {
+    let top1 = 0, top3 = 0, utiles = 0;
+    for (const [p, real] of preguntasTema) {
+      const r = buscar(p, umbral, 3), temas = r.opciones.map(o => o.tema);
+      top1 += temas[0] === real; top3 += temas.includes(real); utiles += r.aceptada && temas[0] === real;
+    }
+    const rechazos = preguntasAjenas.filter(p => !buscar(p, umbral).aceptada).length;
+    const n = preguntasTema.length;
+    return { top1: top1 / n, top3: top3 / n, utiles: utiles / n, rechazo: rechazos / preguntasAjenas.length };
+  }
 
-function saludo(){addBot("Hola, Doña Carmen. Soy tu asistente. Puedes preguntarme por tus medicamentos, tus citas o pedirme que avise a tu familia.")}
-saludo();
-procesar("¿A qué hora es mi cita con el doctor?",true);
-renderRems();renderAlertas();renderEval();
-}
+  return { entrenar, buscar, evaluar, limpiar, normalizar, esUrgente, get datos() { return datos; } };
+})();
+if (typeof module !== "undefined") module.exports = Motor;
+
+</script>
+<script>
+(function () {
+  const BASE = [{"tema": "recordatorio_medicamento", "respuesta": "Claro, te recuerdo tus medicamentos a la hora que me indiques. También puedo avisarte cuando sea la próxima dosis si me dices el horario.", "ejemplos": ["recuérdame tomar mi pastilla de las 8", "a qué hora es mi medicina", "qué medicamento me toca ahora", "tengo que tomar mis pastillas de la presión", "avísame cuando sea hora de mi medicina", "qué pastillas tomo en la tarde", "recuérdame el jarabe de las 6", "cuántas pastillas me tocan hoy"], "validacion": "a qué hora tengo que tomar mi medicina", "prueba": "me puedes recordar mis pastillas de la mañana"}, {"tema": "confirmar_medicamento", "respuesta": "Perfecto, quedó registrado que ya tomaste tu medicamento. Si se te vuelve a olvidar, yo te aviso.", "ejemplos": ["ya tomé mi pastilla", "ya me tomé la medicina", "se me olvidó tomar el medicamento", "todavía no me tomo la pastilla", "ya tomé mis medicamentos de hoy", "no he tomado mi pastilla de la tarde", "acabo de tomarme la medicina", "se me pasó la hora de mi pastilla"], "validacion": "ya tomé mi medicamento de hoy", "prueba": "se me olvidó por completo tomar mi pastilla"}, {"tema": "recordatorio_cita", "respuesta": "Tu próxima cita está programada, te avisaré con tiempo para que te prepares.", "ejemplos": ["qué cita tengo hoy", "recuérdame mi cita con el doctor", "a qué hora es mi cita médica", "tengo cita el jueves", "cuándo es mi próxima consulta", "con qué doctor tengo cita esta semana", "a dónde tengo que ir a mi cita", "tengo cita en el hospital mañana"], "validacion": "cuándo es mi próxima cita médica", "prueba": "recuérdame a qué hora es mi cita de mañana"}, {"tema": "consulta_general", "respuesta": "Hoy tienes tu rutina normal, no tienes pendientes urgentes. Si quieres te digo con calma qué sigue.", "ejemplos": ["qué me toca hoy", "qué tengo pendiente", "cuál es mi rutina de hoy", "qué día es hoy", "qué hora es", "qué actividades tengo hoy", "qué se supone que haga ahora", "qué sigue en mi día"], "validacion": "qué pendientes tengo el día de hoy", "prueba": "qué actividades me tocan en la tarde"}, {"tema": "solicitud_ayuda", "respuesta": "Entendido, le aviso a tu familiar registrado que necesitas ayuda.", "ejemplos": ["necesito ayuda con algo", "llama a mi hija por favor", "avísale a mi familia que necesito ayuda", "puedes avisarle a mi hijo", "necesito que alguien venga a ayudarme", "dile a mi nieta que me llame", "quiero hablar con mi familia", "necesito compañía ahorita"], "validacion": "puedes avisarle a mi familia que necesito ayuda", "prueba": "llama a mi hijo, necesito que venga"}, {"tema": "emergencia", "respuesta": "Voy a avisar de inmediato a tu familiar registrado. Si puedes, quédate quieto y espera ayuda.", "ejemplos": ["me caí y no puedo levantarme", "me siento muy mareado", "me duele mucho el pecho", "no puedo respirar bien", "me voy a desmayar", "ayuda me caí", "siento que me voy a caer", "no me puedo mover"], "validacion": "me caí en el baño y no puedo levantarme", "prueba": "me duele el pecho y me cuesta respirar"}, {"tema": "saludo", "respuesta": "Hola, qué gusto escucharte. ¿En qué te puedo ayudar hoy?", "ejemplos": ["hola buenos días", "hola cómo estás", "buenas tardes", "hola asistente", "buenas noches", "hola otra vez", "qué tal", "hola cómo amaneciste"], "validacion": "hola buenos días cómo estás", "prueba": "buenas tardes cómo has estado"}];
+  const FUERA_VALIDACION = ["cómo se prepara un pastel de chocolate", "quién ganó el partido de fútbol ayer", "cuál es la capital de Francia", "cómo se riega un jardín", "qué temperatura hace en la playa"];
+  const FUERA_PRUEBA = ["cómo se arregla una bicicleta", "qué ingredientes lleva una pizza", "cuál es el planeta más grande", "cómo se afina una guitarra", "cuál es el mejor telescopio para principiantes", "cómo se hace pan casero"];
+  const NOMBRES = {
+    recordatorio_medicamento: "💊 Recordatorio de medicamento", confirmar_medicamento: "✅ Confirmar medicamento",
+    recordatorio_cita: "🗓️ Recordatorio de cita", consulta_general: "📋 Consulta general",
+    solicitud_ayuda: "🙋 Solicitud de ayuda", emergencia: "🚨 Emergencia", saludo: "👋 Saludo"
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  Motor.entrenar(BASE);
+
+  // Enlace a Colab cuando la página está publicada en GitHub Pages
+  (function () {
+    const h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    const parts = location.pathname.split("/").filter(Boolean);
+    const repo = parts.length && !parts[0].includes(".") ? parts[0] : h;
+    const a = $("colabLink");
+    a.href = `https://colab.research.google.com/github/${m[1]}/${repo}/blob/main/Asistente_IA_Adultos_Mayores.ipynb`;
+    a.target = "_blank"; a.rel = "noopener"; a.textContent = "📓 Abrir en Google Colab";
+  })();
+
+  // ---------------- Memoria (personas, recordatorios, alertas) ----------------
+  const CLAVE = "asistente_ia_memoria_v1";
+  function ejemplo() {
+    return {
+      familiares: [
+        { usuario: "Doña Carmen", familiar: "Luz (hija)", contacto: "luz@ejemplo.com" },
+        { usuario: "Don Pedro", familiar: "Marco (hijo)", contacto: "marco@ejemplo.com" }
+      ],
+      recordatorios: [
+        { usuario: "Doña Carmen", tipo: "medicamento", detalle: "pastilla de la presión", hora: "09:00", respondido: false },
+        { usuario: "Doña Carmen", tipo: "cita", detalle: "cita con el cardiólogo", hora: "16:00", respondido: false },
+        { usuario: "Don Pedro", tipo: "medicamento", detalle: "insulina", hora: "09:00", respondido: false },
+        { usuario: "Don Pedro", tipo: "cita", detalle: "cita con el oftalmólogo", hora: "11:00", respondido: false }
+      ],
+      alertas: []
+    };
+  }
+  let mem;
+  try { mem = JSON.parse(localStorage.getItem(CLAVE)) || ejemplo(); } catch (e) { mem = ejemplo(); }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(mem)); } catch (e) {} }
+  let usuarioActual = mem.familiares[0] ? mem.familiares[0].usuario : "Usuario";
+
+  const buscarFamiliar = u => mem.familiares.find(f => f.usuario === u);
+  function avisarFamiliar(usuario, motivo) {
+    const f = buscarFamiliar(usuario);
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    mem.alertas.unshift({
+      cuando: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`,
+      usuario, motivo, enviado_a: f ? `${f.familiar} · ${f.contacto}` : "sin familiar registrado"
+    });
+    guardar(); pintarLog();
+  }
+  function procesarMensaje(usuario, texto, umbral) {
+    const r = Motor.buscar(texto, umbral);
+    const tema = r.opciones.length ? r.opciones[0].tema : null;
+    if (tema === "confirmar_medicamento") {
+      const rec = mem.recordatorios.find(x => x.usuario === usuario && x.tipo === "medicamento" && !x.respondido);
+      if (rec) { rec.respondido = true; guardar(); pintarTabla(); }
+    }
+    if (tema === "emergencia") avisarFamiliar(usuario, `posible emergencia: "${texto}"`);
+    return r;
+  }
+
+  function pintarPersonas() {
+    const who = $("who");
+    who.innerHTML = mem.familiares.map(f =>
+      `<label><input type="radio" name="who" value="${esc(f.usuario)}" ${f.usuario === usuarioActual ? "checked" : ""}><span>${esc(f.usuario)}</span></label>`).join("");
+    who.querySelectorAll("input").forEach(i => i.addEventListener("change", () => { usuarioActual = i.value; }));
+    $("rUsuario").innerHTML = mem.familiares.map(f => `<option>${esc(f.usuario)}</option>`).join("");
+  }
+  function pintarTabla() {
+    const filas = mem.recordatorios.slice().sort((a, b) => a.hora.localeCompare(b.hora));
+    $("remTable").innerHTML = `<thead><tr><th>Hora</th><th>Persona</th><th>Recordatorio</th><th>Familiar</th><th>Estado</th></tr></thead><tbody>` +
+      (filas.length ? filas.map(r => {
+        const f = buscarFamiliar(r.usuario);
+        return `<tr><td class="mono">${esc(r.hora)}</td><td><b>${esc(r.usuario)}</b></td><td>${r.tipo === "cita" ? "🗓️" : "💊"} ${esc(r.detalle)}</td><td class="note">${f ? esc(f.familiar) : "—"}</td><td>${r.respondido ? '<span class="tag green">Respondido</span>' : '<span class="tag amber">Pendiente</span>'}</td></tr>`;
+      }).join("") : `<tr><td colspan="5" class="empty">Sin recordatorios.</td></tr>`) + "</tbody>";
+  }
+  function pintarLog() {
+    $("log").innerHTML = mem.alertas.length ? mem.alertas.map(a =>
+      `<div class="item"><b>⚠️ ${esc(a.usuario)}</b> — ${esc(a.motivo)}<br><span class="note">${esc(a.cuando)} · aviso a ${esc(a.enviado_a)}</span></div>`).join("")
+      : `<div class="empty">Todavía no hay alertas. Prueba decir “me caí y no puedo levantarme”.</div>`;
+  }
+  function pintarTodo() { pintarPersonas(); pintarTabla(); pintarLog(); }
+
+  $("checkBtn").addEventListener("click", () => {
+    const h = $("hora").value; let n = 0;
+    for (const r of mem.recordatorios) if (r.hora === h && !r.respondido) { n++; avisarFamiliar(r.usuario, `no respondió al recordatorio de ${r.detalle}`); }
+    $("checkMsg").textContent = n ? `🔔 ${n} recordatorio(s) sin responder a las ${h}: se avisó a su familiar.` : `Nada pendiente a las ${h}.`;
+  });
+  $("resetBtn").addEventListener("click", () => { mem = ejemplo(); usuarioActual = mem.familiares[0].usuario; guardar(); pintarTodo(); $("checkMsg").textContent = ""; });
+  $("personForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = $("pNombre").value.trim(), f = $("pFamiliar").value.trim(), c = $("pContacto").value.trim();
+    if (!u || !f || !c) return;
+    if (buscarFamiliar(u)) { $("personMsg").textContent = `⚠️ “${u}” ya estaba registrado(a).`; return; }
+    mem.familiares.push({ usuario: u, familiar: f, contacto: c }); usuarioActual = u; guardar(); pintarPersonas();
+    $("personMsg").textContent = `✅ Se registró a ${u}, con aviso a ${f}.`; e.target.reset();
+  });
+  $("remForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const r = { usuario: $("rUsuario").value, tipo: $("rTipo").value, detalle: $("rDetalle").value.trim(), hora: $("rHora").value, respondido: false };
+    if (!r.usuario || !r.detalle || !r.hora) return;
+    if (mem.recordatorios.some(x => x.usuario === r.usuario && x.tipo === r.tipo && x.detalle === r.detalle && x.hora === r.hora)) { $("remMsg").textContent = "ℹ️ Ese recordatorio ya estaba guardado."; return; }
+    mem.recordatorios.push(r); guardar(); pintarTabla(); $("remMsg").textContent = `🗓️ Agregado para ${r.usuario}: ${r.detalle} a las ${r.hora}.`; $("rDetalle").value = "";
+  });
+
+  // ---------------- Voz ----------------
+  const synth = window.speechSynthesis;
+  let voz = null, ultimaRespuesta = "";
+  function elegirVoz() {
+    if (!synth) return;
+    const vs = synth.getVoices().filter(v => /^es/i.test(v.lang));
+    voz = vs.find(v => /es-MX/i.test(v.lang)) || vs.find(v => /es-US|es-419/i.test(v.lang)) || vs[0] || null;
+  }
+  if (synth) { elegirVoz(); synth.onvoiceschanged = elegirVoz; }
+  function hablar(texto, alTerminar) {
+    if (!synth) { alTerminar && alTerminar(); return; }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(texto.replace(/⚠️/g, "").replace(/\n+/g, " "));
+    u.lang = voz ? voz.lang : "es-MX"; if (voz) u.voice = voz; u.rate = 0.92;
+    u.onend = u.onerror = () => alTerminar && alTerminar();
+    synth.speak(u);
+  }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, manosLibres = false, ocupado = false;
+  const estado = t => { $("status").textContent = t; };
+  function escuchar() {
+    if (!manosLibres || ocupado) return;
+    try { estado("👂 Escuchando…"); rec.start(); } catch (e) {}
+  }
+  if (SR) {
+    rec = new SR(); rec.lang = "es-MX"; rec.continuous = false; rec.interimResults = false;
+    rec.onresult = ev => { const t = ev.results[ev.results.length - 1][0].transcript; ocupado = true; atender(t, true); };
+    rec.onerror = ev => {
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { apagar("⚠️ No hay permiso para usar el micrófono."); return; }
+      if (manosLibres && !ocupado) setTimeout(escuchar, 900);
+    };
+    rec.onend = () => { if (manosLibres && !ocupado) setTimeout(escuchar, 350); };
+  }
+  function apagar(msg) {
+    manosLibres = false; ocupado = false;
+    try { rec && rec.stop(); } catch (e) {}
+    $("micBtn").classList.remove("on"); $("micBtn").textContent = "🎙️ Activar modo manos libres";
+    estado(msg || "⏸️ Modo manos libres apagado.");
+  }
+  $("micBtn").addEventListener("click", () => {
+    if (!SR) { estado("⚠️ Este navegador no reconoce voz. Usa Chrome, o escribe tu pregunta abajo."); return; }
+    if (manosLibres) { apagar(); if (synth) synth.cancel(); return; }
+    manosLibres = true; $("micBtn").classList.add("on"); $("micBtn").textContent = "⏹️ Detener modo manos libres";
+    escuchar();
+  });
+
+  // ---------------- Responder ----------------
+  const umbral = () => parseFloat($("thr").value);
+  function atender(texto, porVoz) {
+    texto = (texto || "").trim();
+    if (!texto) return;
+    const r = procesarMensaje(usuarioActual, texto, umbral());
+    const tema = r.opciones.length ? r.opciones[0].tema : null;
+    let resp = r.respuesta;
+    if (tema === "emergencia" && r.aceptada) resp += `\n\n🚨 Se avisó a ${(buscarFamiliar(usuarioActual) || {}).familiar || "tu familiar registrado"}.`;
+    $("heard").textContent = `${porVoz ? "🎙️" : "⌨️"} ${usuarioActual}: “${texto}”`;
+    $("answer").textContent = resp;
+    $("answer").classList.toggle("urgent", tema === "emergencia" || !!r.urgente);
+    $("topicTag").innerHTML = !tema ? "" : r.aceptada
+      ? `<span class="tag ${tema === "emergencia" ? "red" : ""}">${esc(NOMBRES[tema] || tema)} · ${r.confianza.toFixed(2)}</span>`
+      : `<span class="tag amber">Sin tema claro · ${r.confianza.toFixed(2)}</span>`;
+    $("cleanText").textContent = r.limpia || "—";
+    pintarBarras(r);
+    ultimaRespuesta = r.respuesta; $("speakBtn").hidden = !synth;
+    if (porVoz) estado("🔊 Respondiendo…");
+    hablar(r.respuesta, () => { if (porVoz) { ocupado = false; if (manosLibres) setTimeout(escuchar, 300); else estado("Toca el botón y habla con calma."); } });
+  }
+  function pintarBarras(r) {
+    const u = umbral();
+    $("bars").innerHTML = r.opciones.map(o => `<div class="bar"><div class="lbl"><span>${esc(NOMBRES[o.tema] || o.tema)}</span><span class="mono">${o.similitud.toFixed(3)}</span></div>
+      <div class="track"><div class="fill" style="width:${Math.min(100, o.similitud * 100)}%"></div><div class="thr" style="left:${u * 100}%"></div></div>
+      <small class="note">más parecida a: “${esc(o.ejemplo_parecido)}”</small></div>`).join("");
+  }
+  $("speakBtn").addEventListener("click", () => hablar(ultimaRespuesta));
+  $("askForm").addEventListener("submit", e => { e.preventDefault(); atender($("q").value, false); $("q").select(); });
+  $("thr").addEventListener("input", () => { $("thrVal").textContent = umbral().toFixed(2); });
+  const EJEMPLOS = ["¿A qué hora es mi cita con el doctor?", "Ya tomé mi pastilla", "Me caí y no puedo levantarme", "Avísale a mi hija que necesito ayuda", "¿Qué me toca hoy?", "Hola, buenos días", "¿Cómo se prepara un pastel de chocolate?"];
+  $("chips").innerHTML = EJEMPLOS.map(t => `<button type="button" class="chip">${esc(t)}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { $("q").value = b.textContent; atender(b.textContent, false); }));
+
+  // ---------------- Limpieza ----------------
+  function pintarTokens() {
+    const n = Motor.normalizar($("cleanIn").value).split(" ").filter(Boolean);
+    const quedan = new Set(Motor.limpiar($("cleanIn").value).split(" "));
+    $("tokens").innerHTML = n.map(p => `<span class="tok ${quedan.has(p) ? "" : "x"}">${esc(p)}</span>`).join("") || '<span class="empty">Escribe una frase…</span>';
+  }
+  $("cleanIn").addEventListener("input", pintarTokens);
+  $("cleanForm").addEventListener("submit", e => e.preventDefault());
+  pintarTokens();
+
+  // ---------------- Base de conocimiento ----------------
+  $("kb").innerHTML = BASE.map(t => `<div class="card ${t.tema === "emergencia" ? "emerg" : ""}">
+    <h3>${esc(NOMBRES[t.tema] || t.tema)}</h3><p class="resp">“${esc(t.respuesta)}”</p>
+    <ul>${t.ejemplos.slice(0, 4).map(e => `<li>${esc(e)}</li>`).join("")}<li>…y ${t.ejemplos.length - 4} más</li></ul></div>`).join("");
+
+  // ---------------- Evaluación ----------------
+  const validacion = BASE.filter(t => t.validacion).map(t => [t.validacion, t.tema]);
+  const prueba = BASE.filter(t => t.prueba).map(t => [t.prueba, t.tema]);
+  const pct = x => Math.round(x * 100) + " %";
+  const ev = Motor.evaluar(prueba, FUERA_PRUEBA, 0.20);
+  $("metrics").innerHTML = [["Acierto Top-1", ev.top1], ["Acierto Top-3", ev.top3], ["Respuestas correctas entregadas", ev.utiles], ["Rechazo correcto fuera de tema", ev.rechazo]]
+    .map(([k, v]) => `<div class="card metric"><div class="v">${pct(v)}</div><div class="k">${k}</div></div>`).join("");
+  $("thrTable").innerHTML = `<thead><tr><th>Umbral</th><th class="num">Top-1</th><th class="num">Top-3</th><th class="num">Correctas</th><th class="num">Rechazo</th></tr></thead><tbody>` +
+    [0.15, 0.20, 0.30].map(u => { const m = Motor.evaluar(validacion, FUERA_VALIDACION, u);
+      return `<tr${u === 0.20 ? ' style="background:var(--sky)"' : ""}><td><b>${u.toFixed(2)}</b>${u === 0.20 ? " ← elegido" : ""}</td><td class="num">${pct(m.top1)}</td><td class="num">${pct(m.top3)}</td><td class="num">${pct(m.utiles)}</td><td class="num">${pct(m.rechazo)}</td></tr>`; }).join("") + "</tbody>";
+  $("testTable").innerHTML = `<thead><tr><th>Frase</th><th>Tema detectado</th><th class="num">Sim.</th></tr></thead><tbody>` +
+    prueba.map(([p, real]) => { const r = Motor.buscar(p, 0.20), t = r.opciones[0].tema, ok = r.aceptada && t === real;
+      return `<tr><td>${esc(p)}</td><td><span class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"}</span> ${esc((NOMBRES[t] || t).replace(/^\S+\s/, ""))}</td><td class="num mono">${r.confianza.toFixed(2)}</td></tr>`; }).join("") +
+    FUERA_PRUEBA.map(p => { const r = Motor.buscar(p, 0.20), ok = !r.aceptada;
+      return `<tr><td class="note">${esc(p)}</td><td><span class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"}</span> ${ok ? "Rechazada (fuera de tema)" : "Aceptada por error"}</td><td class="num mono">${r.confianza.toFixed(2)}</td></tr>`; }).join("") + "</tbody>";
+
+  // ---------------- Identificador anónimo ----------------
+  async function hashear() {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("hashIn").value));
+      $("hashOut").textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 10);
+    } catch (e) { $("hashOut").textContent = "(requiere https)"; }
+  }
+  $("hashIn").addEventListener("input", hashear);
+  $("hashForm").addEventListener("submit", e => e.preventDefault());
+  hashear();
+
+  pintarTodo();
+})();
 </script>
 </body>
 </html>
